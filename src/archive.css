@@ -1,0 +1,215 @@
+main {
+  --a: #b1c7da;
+}
+header {
+  background: #0b101b;
+}
+main:before {
+  opacity: 0.34;
+}
+.brand {
+  letter-spacing: 0.14em;
+}
+.launcher:not(:has(.back)) h1 {
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, #0000 47%, #03091266);
+  pointer-events: none;
+}
+.badge {
+  z-index: 1;
+}
+.schematic {
+  width: 100%;
+  height: 100%;
+  background-color: #0b101b;
+  background-image:
+    linear-gradient(#263041 1px, transparent 1px),
+    linear-gradient(90deg, #263041 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.primary {
+  background: #d7e5ee;
+}
+.match {
+  max-width: clamp(804px, calc(75vh + 266px), 1120px);
+}
+.board {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  max-width: clamp(804px, calc(75vh + 266px), 1120px);
+  margin: auto;
+}
+.front,
+.reverse {
+  border-radius: 7px;
+  overflow: hidden;
+}
+.front {
+  border-color: #3d495c;
+}
+.portrait {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  min-height: 0;
+  flex: 1;
+  background: #172131;
+}
+
+.portrait img {
+  transform: scale(var(--zoom, 1));
+  transform-origin: var(--x, 50%) var(--y, 0%);
+  object-position: var(--x, 50%) var(--y, 0%);
+}
+.portrait-0 {
+  --zoom: 1.28;
+  --y: 6%;
+}
+.portrait-1 {
+  --zoom: 1.15;
+}
+.portrait-3 {
+  --zoom: 1.42;
+  --y: 12%;
+}
+.portrait-5 {
+  --zoom: 1.4;
+  --y: 18%;
+}
+.portrait-6 {
+  --zoom: 1.44;
+  --x: 36%;
+  --y: 24%;
+}
+.portrait-12,
+.portrait-13,
+.portrait-17,
+.portrait-19,
+.portrait-22,
+.portrait-27,
+.portrait-28 {
+  --zoom: 1.7;
+  --y: 9%;
+}
+.portrait-13,
+.portrait-17 {
+  --x: 69%;
+  --y: 17%;
+}
+.portrait-26 {
+  --zoom: 2.42;
+  --x: 34%;
+  --y: 9%;
+}
+.portrait-27 {
+  --x: 59%;
+  --y: 19%;
+}
+.portrait-15,
+.portrait-20,
+.portrait-23,
+.portrait-25 {
+  --y: 8%;
+  --zoom: 1.25;
+}
+.portrait-24 {
+  --y: 17%;
+}
+
+.monogram {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: #c3cfd9;
+  font: 600 22px monospace;
+  letter-spacing: 2px;
+}
+.reverse {
+  font: 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: #0e1520;
+}
+.guessing .face:not(.out) .front {
+  border-color: #f8cd78;
+}
+.guessing .face:not(.out):hover .front {
+  border: 3px solid #f8cd78;
+}
+.guessing .tip {
+  display: none;
+}
+.questionCount {
+  font: 600 17px monospace;
+}
+fieldset:disabled {
+  opacity: 0.5;
+}
+.panel {
+  background: #131c29;
+  border-radius: 12px;
+  border-color: #374555;
+}
+.board .panel {
+  gap: 10px;
+  padding: 16px;
+}
+.match .chip,
+.match select,
+.dialog .chip,
+.dialog .primary,
+.board .primary {
+  border-radius: 7px;
+}
+.dialog .portrait {
+  margin: auto;
+  width: 185px;
+  height: 193px;
+  border-radius: 7px;
+}
+.dialog .portrait img {
+  transform: scale(1);
+}
+.dialog .portrait-6 img,
+.dialog .portrait-26 img {
+  transform: scale(1.5);
+}
+@media (max-width: 900px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+  .cards {
+    height: clamp(510px, 117vw, 820px);
+  }
+  .match {
+    max-width: 740px;
+  }
+
+  .reverse {
+    font-size: 8px;
+  }
+  .portrait img {
+    transform: scale(min(1.2, var(--zoom, 1.05)));
+  }
+}
+@media (max-height: 740px) and (min-width: 901px) {
+  .board .panel {
+    gap: 6px;
+    padding: 10px;
+  }
+  .panel select {
+    margin-top: 2px;
+  }
+}
+.launcher:not(:has(.back)) .tile:nth-child(3) .badge {
+  left: auto;
+  right: 12px;
+  top: auto;
+  bottom: 12px;
+}

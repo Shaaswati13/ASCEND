@@ -1,0 +1,159 @@
+#task,
+#meter,
+#clock,
+#inventory {
+  border-radius: 9px;
+  background-color: #071222ed;
+}
+#task {
+  font-size: clamp(11px, 1.07vw, 15px);
+  max-width: min(39vw, 430px);
+  padding: 12px 16px;
+}
+#hud h2 {
+  font-size: clamp(15px, 1.5vw, 21px);
+}
+#meter {
+  font-size: clamp(11px, 1.08vw, 16px);
+  font-weight: 650;
+  background-image: linear-gradient(
+    90deg,
+    #64dfc6 var(--hull),
+    #432839 var(--hull)
+  );
+  background-size: 100% 4px;
+  background-repeat: no-repeat;
+  background-position: bottom;
+}
+.track {
+  border-top: 1px solid #334861;
+  margin-top: 10px;
+  padding-top: 8px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #a8beda;
+}
+.track .current {
+  color: #ffd87b;
+  font-weight: 700;
+}
+#inventory {
+  text-align: center;
+  bottom: 5vh;
+  border: 1px solid #587494;
+  padding: 9px 13px;
+}
+#inventory div {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+#inventory span {
+  margin: 0;
+  position: relative;
+  display: block;
+  width: 52px;
+  height: 52px;
+  background: #132238;
+}
+#inventory .missing svg {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+#inventory .full {
+  border-color: #ffd279;
+  background: #382818;
+}
+#inventory .installed {
+  border-color: #59f7bf;
+  background: #163837;
+}
+#inventory .installed:after {
+  content: "✓";
+  color: #68ffbe;
+  position: absolute;
+  right: 0;
+  top: -5px;
+  font-size: 17px;
+}
+#inventory kbd {
+  position: absolute;
+  bottom: -3px;
+  left: -2px;
+  background: #20354d;
+  color: white;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+.dialog.report {
+  width: min(600px, 94vw);
+  margin: 4vh auto;
+  max-height: none;
+  padding: clamp(16px, 3vw, 36px);
+  background: linear-gradient(150deg, #192a40, #0b1321 70%);
+  border-top: 3px solid #83b9e3;
+}
+.report .stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.stats div {
+  padding: 16px 4px;
+  border: 1px solid #ffffff22;
+  border-radius: 10px;
+  background: #080f1a77;
+  font-size: 14px;
+  color: #b5c8e0;
+}
+.stats strong {
+  display: block;
+  font-size: 32px;
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+.match .cards {
+  position: relative;
+}
+.match .cards:before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 11px;
+  background: linear-gradient(
+    120deg,
+    #4ed4fa,
+    #474d86 32%,
+    #ec996b 54%,
+    #7153ab 74%,
+    #43c2b6
+  );
+  padding: 1px;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+@media (max-width: 950px) {
+  #inventory {
+    bottom: 20vh;
+  }
+  #clock {
+    font-size: 16px;
+    letter-spacing: 0;
+    padding: 8px;
+  }
+  #task,
+  #meter {
+    padding: 8px;
+    max-width: 37vw;
+  }
+  .track {
+    gap: 4px;
+    font-size: 10px;
+  }
+}

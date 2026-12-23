@@ -1,0 +1,178 @@
+.shell {
+  isolation: isolate;
+}
+.orbital-frame {
+  --ice: #72c9ff;
+  --dusk: #84a8ed;
+  position: fixed;
+  inset: clamp(68px, 10vh, 94px) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at left 28%,
+      color-mix(in srgb, var(--ice) 16%, transparent),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at right 78%,
+      color-mix(in srgb, var(--dusk) 17%, transparent),
+      transparent 39%
+    );
+}
+.orbital-frame.ship {
+  --ice: #67dcda;
+  --dusk: #6897e6;
+}
+.orbital-frame.planet {
+  --ice: #efae7f;
+  --dusk: #da805c;
+}
+.orbital-frame.crew {
+  --ice: #73b0e5;
+  --dusk: #a19be0;
+}
+.hemisphere,
+.star-chart,
+.tracking-lines {
+  position: absolute;
+  color: var(--ice);
+}
+.hemisphere {
+  width: min(46vw, 83vh);
+  max-width: none;
+  overflow: visible;
+}
+.inner {
+  left: 0;
+  top: 28%;
+  transform: translate(-75%, -50%);
+}
+.outer {
+  right: 0;
+  top: 79%;
+  transform: translate(75%, -50%) rotate(180deg);
+  color: var(--dusk);
+}
+.limb {
+  filter: drop-shadow(0 0 6px currentColor);
+}
+.star-chart {
+  width: min(23vw, 36vh);
+  right: 2%;
+  top: 2.8%;
+  color: var(--dusk);
+}
+.tracking-lines {
+  bottom: 3%;
+  left: 1.6%;
+  width: min(11vw, 17vh);
+  opacity: 0.72;
+}
+.orbital-frame.crew .star-chart {
+  width: min(14vw, 22vh);
+  right: 1%;
+  top: 12%;
+}
+@media (min-width: 1024px) {
+  .shell .launcher {
+    width: min(83vw, 1260px);
+  }
+  .launcher .tile {
+    box-shadow: 0 12px 34px #01050b45;
+  }
+  .launcher .tile:hover,
+  .launcher .tile:focus-visible {
+    box-shadow: 0 0 28px #77bdff24;
+    border-color: #9cd7ff;
+  }
+  .launcher .back ~ h1 {
+    max-width: calc(100% - 192px);
+  }
+  .launcher .back ~ .shelf h2 {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 1023px) {
+  .hemisphere {
+    width: 54vw;
+  }
+  .star-chart {
+    opacity: 0.55;
+    width: 18vw;
+  }
+}
+@media (max-width: 620px) {
+  .hemisphere {
+    width: 87vw;
+  }
+  .inner {
+    top: 13%;
+  }
+  .outer {
+    top: 74%;
+  }
+  .star-chart {
+    width: 27vw;
+    opacity: 0.7;
+  }
+  .orbital-frame.crew {
+    opacity: 0.56;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sweep {
+    animation: trace 46s linear infinite;
+  }
+  .outer .sweep {
+    animation-duration: 62s;
+    animation-direction: reverse;
+  }
+}
+@keyframes trace {
+  from {
+    transform: rotate(-42deg);
+  }
+  to {
+    transform: rotate(318deg);
+  }
+}
+/* Keep the constellation clear of the longer mission headings. */
+.orbital-frame:is(.planet,.ship) .star-chart {
+  width:min(17vw,32vh);
+}
+@media (min-width:901px) {
+  .shell .launcher .back ~ h1 {
+    max-width:64vw;
+    text-wrap:balance;
+  }
+}
+@media (min-width:1024px) and (max-width:1320px) {
+  .launcher .back ~ .shelf .caption {
+    flex:1;
+    position:relative;
+    align-items:stretch;
+    padding-inline:3px;
+  }
+  .launcher .back ~ .shelf .caption > div {
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .launcher .back ~ .shelf .caption p {
+    margin:0;
+    padding-right:32px;
+    min-height:30px;
+    display:flex;
+    align-items:center;
+  }
+  .launcher .back ~ .shelf .play {
+    position:absolute;
+    width:29px;
+    height:29px;
+    bottom:10px;
+    right:0;
+  }
+}

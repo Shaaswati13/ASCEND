@@ -1,0 +1,145 @@
+#hud {
+  pointer-events: none;
+  text-shadow: 0 2px 3px black;
+}
+#task,
+#meter {
+  position: absolute;
+  top: 4vh;
+  background: #041124dc;
+  border-left: 3px solid var(--a);
+  padding: 16px 22px;
+}
+#task {
+  left: 3vw;
+  max-width: 60vw;
+}
+#hud small {
+  color: var(--a);
+  font-size: 11px;
+}
+#hud h2 {
+  margin: 7px 0;
+  font-size: 21px;
+}
+#meter {
+  right: 3vw;
+}
+#radar {
+  position: absolute;
+  bottom: 4vh;
+  left: 3vw;
+  width: min(28vh, 23vw);
+  background: #031225e8;
+  border: 1px solid #65c6e4;
+  padding: 6px;
+  border-radius: 8px;
+}
+#radar.big {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(74vh, 90vw);
+}
+footer {
+  position: absolute;
+  right: 3vw;
+  bottom: 4vh;
+  font-size: 11px;
+  background: #041124ca;
+  padding: 12px;
+}
+#dot,
+#prompt,
+#notice {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+#dot {
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  background: white;
+  box-shadow: 0 0 5px black;
+}
+#dot.active {
+  background: cyan;
+  outline: 2px solid cyan;
+  outline-offset: 6px;
+}
+#prompt,
+#notice {
+  background: #021020eb;
+  padding: 12px 16px;
+  top: 58%;
+  color: var(--a);
+}
+#notice {
+  top: 26%;
+  color: #ffd489;
+}
+#prompt:empty,
+#notice:empty {
+  display: none;
+}
+#clock,
+#breach,
+#damage {
+  position: absolute;
+  pointer-events: none;
+}
+#clock {
+  top: 4vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font: bold 26px monospace;
+  letter-spacing: 3px;
+  padding: 11px 17px;
+  background: #031324eb;
+  color: var(--a);
+  border-bottom: 2px solid;
+}
+#clock.urgent {
+  color: #ff4141;
+  animation: beat 0.8s infinite alternate;
+}
+@keyframes beat {
+  to {
+    opacity: 0.58;
+    text-shadow: 0 0 16px red;
+  }
+}
+#breach {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: 1000 clamp(2.5rem, 6vw, 4.5rem) Arial;
+  letter-spacing: 0.09em;
+  color: #ff3939;
+  text-shadow:
+    0 0 18px #ff1414aa,
+    0 2px 5px black;
+}
+#damage.flash {
+  inset: 0;
+  background: radial-gradient(ellipse, transparent 45%, #ff0808a8);
+}
+#task {
+  max-width: 39vw;
+}
+#meter {
+  max-width: 38vw;
+}
+footer {
+  font-size: 11px;
+}
+#hud small {
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+#hud h2 {
+  font-weight: 700;
+}

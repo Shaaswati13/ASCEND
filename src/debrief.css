@@ -1,0 +1,130 @@
+.shell .dialog.report {
+  width: min(680px, 94vw);
+  margin: clamp(12px, 3vh, 45px) auto;
+  gap: clamp(9px, 1.8vh, 18px);
+  padding: clamp(16px, 3.3vh, 34px) clamp(15px, 3vw, 36px);
+  position: relative;
+  overflow: hidden;
+  --signal: #66f9db;
+  --light: 46 221 206;
+}
+.shell .report.failed {
+  --signal: #ff5869;
+  --light: 255 35 64;
+}
+.shell .report:not(.pause) {
+  border: 1px solid rgb(var(--light) / 0.6);
+  box-shadow:
+    0 0 80px rgb(var(--light) / 0.14),
+    inset 0 0 40px rgb(var(--light) / 0.07);
+  background:
+    radial-gradient(
+      ellipse at 50% 22%,
+      rgb(var(--light) / 0.23),
+      transparent 65%
+    ),
+    repeating-linear-gradient(0deg, transparent 0 4px, #ffffff03 4px 5px),
+    #081221;
+}
+.shell .report.failed {
+  background-color: #190b16;
+}
+.report:not(.pause):before,
+.report:not(.pause):after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--signal), transparent);
+}
+.report.failed:before,
+.report.failed:after {
+  height: 8px;
+  background: repeating-linear-gradient(
+    -52deg,
+    var(--signal) 0 9px,
+    #440f1d 9px 18px
+  );
+}
+.report:not(.pause):after {
+  top: auto;
+  bottom: 0;
+}
+.shell .report .insignia {
+  height: clamp(88px, 19vh, 170px);
+  width: 100%;
+  color: var(--signal);
+  filter: drop-shadow(0 0 10px rgb(var(--light) / 0.48));
+}
+.shell .report:not(.pause) h1 {
+  font-size: clamp(27px, 5.8vw, 54px);
+  font-weight: 780;
+  line-height: 1;
+  margin: 0;
+  color: #ecfffc;
+  text-shadow: 0 0 30px rgb(var(--light) / 0.5);
+}
+.shell .report.failed h1 {
+  color: #ff6f78;
+  font-size: clamp(32px, 7vw, 69px);
+  letter-spacing: -0.03em;
+}
+.shell .report .eyebrow {
+  color: var(--signal);
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+}
+.shell .report .stats {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.shell .report .stats div {
+  font-size: clamp(11px, 1.6vw, 14px);
+  padding: clamp(8px, 1.7vh, 16px) 2px;
+}
+.shell .stats strong {
+  font-size: clamp(21px, 4vw, 32px);
+}
+.returnButtons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.report .primary {
+  background: var(--signal);
+  color: #061222;
+  font-weight: 750;
+}
+.report .primary:hover {
+  background: white;
+}
+.report .chip {
+  justify-content: center;
+  padding-inline: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .report .orbitMarks {
+    animation: orbit 36s linear infinite;
+  }
+  .report .insignia {
+    animation: medal-in 0.56s ease-out;
+  }
+  .report.failed .insignia {
+    animation: alertGlow 1.6s ease-in-out infinite alternate;
+  }
+}
+@keyframes medal-in {
+  from {
+    transform: scale(0.65);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes alertGlow {
+  to {
+    filter: drop-shadow(0 0 22px #ff2949);
+  }
+}
